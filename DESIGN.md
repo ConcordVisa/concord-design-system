@@ -6,7 +6,7 @@ Visual specification for the Concord Visa brand and product surfaces. Sections:
 2. [Component Specs](#2-component-specs)
 3. [Brand Visual Identity](#3-brand-visual-identity)
 
-Source assets: `logos/`, `assets/backgrounds/`, `assets/flags/`, `fonts/Instrument_Serif/`, `fonts/DM_Sans/`.
+Source assets: `logos/`, `assets/backgrounds/`, `assets/flags/`, `assets/country images/`, `fonts/Instrument_Serif/`, `fonts/DM_Sans/`.
 
 ---
 
@@ -391,6 +391,27 @@ Rules.
 
 Photography: real people in transit, settled moments after arrival, document-handling close-ups. Natural light, shallow depth of field, warm white balance. Avoid stock-cliché passport-on-flag composition and any imagery that depicts queuing or distress.
 
+Country imagery — `assets/country images/`. Five cityscape photographs, one per market, used as destination cues across marketing and product surfaces. WebP format, landscape orientation.
+
+| File | Market | Use as the visual stand-in for |
+|---|---|---|
+| `auckland.webp` | New Zealand | NZ visa flows, NZ market pages |
+| `london.webp` | United Kingdom | UK visa flows, UK market pages |
+| `san-francisco.webp` | United States | US visa flows, US market pages |
+| `sydney.webp` | Australia | AU visa flows, AU market pages |
+| `toronto.webp` | Canada | CA visa flows, CA market pages |
+
+Usage rules.
+
+- One photo per country — pair 1:1 with the matching flag in `assets/flags/` (sydney ↔ australia.png, etc.). Never mix a country's photo with a different country's flag.
+- Always serve the WebP directly (`<img src="…webp">` or `<picture>` with WebP first); supply a JPEG fallback via `<picture>` only if a target browser truly lacks WebP support.
+- Treat as **bleed/full-bleed assets**: render edge-to-edge of their container. Use `object-fit: cover` to fill bands, hero backgrounds, and country cards without letterboxing. Avoid placing them inside a 1200px boxed container with visible gutters — break to viewport width whenever the layout allows.
+- Acceptable crops: 21:9 (cinematic banner), 16:9 (default hero/section), 4:3 (card), 1:1 (avatar/grid tile). Keep the city's signature landmark visible in any crop.
+- Apply a `green.900` overlay at 30–50% opacity when placing white text or the white logo on top. Without an overlay, reserve the photo for image-only use (no text).
+- Do not desaturate, duotone, sepia, blur, or stylize. The photographs ship as the canonical look — recolor/restyle is forbidden.
+- Provide meaningful `alt` text naming the city *and* the country ("Sydney Harbour, Australia"), never just the city.
+- Path note: the folder is `assets/country images/` (with a space). Quote/encode in CSS `url("assets/country%20images/sydney.webp")` and HTML `src="assets/country%20images/sydney.webp"`. If the folder is renamed in future, prefer `assets/country-images/`.
+
 Illustration: organic line work, rounded caps, three-stop linear gradients drawn from cream `#FFF0AB` → pale green `#D8F2E1` → mid green `#8ADEAA`. The gradient is fixed across the system — do not invent new stops or palettes for decorative shapes.
 
 Decorative line library — `assets/backgrounds/`. Six SVG paths, all share the same brand gradient and stroke language (round caps, 32–40px stroke, ~480–540 viewBox height):
@@ -420,6 +441,8 @@ Iconography: 24×24 grid, 1.5px stroke, rounded joins and caps. Match `green.900
 ### 3.6 Flags
 
 Country flags live in `assets/flags/` and represent the markets Concord serves: Australia, Canada, New Zealand, United Kingdom, United States. Render at consistent height (20px UI, 32px hero), with `radius.sm` corners. Always pair with the country name (visible or `aria-label`) — never use a flag as the sole identifier.
+
+For larger surfaces — hero bands, country cards, market landing pages — pair the flag with its matching cityscape from `assets/country images/` (e.g. `australia.png` + `sydney.webp`). The flag is the icon, the photograph is the canvas; never substitute one for the other at scale.
 
 ### 3.7 Voice in Visual Form
 
